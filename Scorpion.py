@@ -4,6 +4,25 @@ import argparse
 from PIL import Image
 from PIL.ExifTags import TAGS
 
+def get_file_metadata(filepath):
+    """
+    Extract and print metadata from an image file.
+    """
+    try:
+        image = Image.open(filepath)
+        metadata = {
+            'Filename': os.path.basename(filepath),
+            'Format': image.format,
+            'Mode': image.mode,
+            'Size': image.size,
+            'Info': image.info
+        }
+        return metadata
+    except Exception as e:
+        print(f"Error reading metadata from {filepath}: {e}")
+        return {}
+    
+
 def get_exif_data(filepath):
     """
     Extract and print Exif data from an image file.
@@ -38,6 +57,13 @@ def main():
             print(f"\033[93mExif data for {image_path}:\033[0m")
             for tag, value in exif_data.items():
                 print(f"  {tag}: {value}")
+
+        metadata = get_file_metadata(image_path)
+        if metadata:
+            print(f"\033[92mMetadata for {image_path}:\033[0m")
+            for key, value in metadata.items():
+                print(f"  {key}: {value}")
+                
         else:
             print(f"No Exif data found for {image_path}")       
 
